@@ -41,7 +41,7 @@ a{color:inherit}
 .sub img{display:block;width:306px;height:33px;max-width:none}
 
 /* pixel strip */
-.strip{--tw:534px;--th:169px;position:relative;margin:0 calc(-1*var(--pr)) 0 calc(-1*var(--pl));height:calc(var(--th) + 1px);overflow:hidden}
+.strip{--tw:400px;--th:126.6px;position:relative;margin:-40px calc(-1*var(--pr)) 0 calc(-1*var(--pl));height:calc(var(--th) + 1px);overflow:hidden}
 .strip-clip{position:absolute;left:0;right:0;top:0;height:var(--th);overflow:hidden}
 .strip-track{position:absolute;left:12px;top:0;display:flex;width:calc(var(--tw) * 2);height:var(--th);animation:ddflow 12s linear infinite;will-change:transform}
 .strip-track img{display:block;width:var(--tw);height:var(--th);max-width:none;flex-shrink:0}
@@ -68,13 +68,8 @@ a{color:inherit}
 .info-item:first-child{border-top-color:#000}
 .row{display:grid;grid-template-columns:132px 1fr;gap:12px;min-height:52px;padding:14px 0;font:400 15px/normal 'Noto Sans KR',sans-serif}
 .row .k{color:#1d4b53}
-.info .row>:not(.k):not(.sign){font-weight:500}
-.row.btn{grid-template-columns:132px 1fr 24px;width:100%;border:0;background:transparent;text-align:left;color:#000;cursor:pointer;transition:background .25s}
-.row.btn:hover{background:rgba(0,0,0,.07)}
-.row.btn:focus-visible{outline:2px solid #000;outline-offset:-2px}
-.sign{font:500 20px/1 'Space Grotesk',sans-serif;text-align:right}
+.info .row>:not(.k){font-weight:500}
 .detail{list-style:none;margin:0;padding:0 36px 16px 144px;font:400 15px/1.6 'Noto Sans KR',sans-serif}
-.detail[hidden]{display:none}
 
 /* curriculum / contact */
 .sec{padding-top:36px}
@@ -91,7 +86,7 @@ a{color:inherit}
 
 /* serif only for section titles; body text stays Noto Sans KR */
 .sec h2{font-family:'Instrument Serif',Georgia,serif;font-size:22px;font-weight:400}
-.info .row>:not(.k):not(.sign),.cur b{font-weight:500}
+.info .row>:not(.k),.cur b{font-weight:500}
 
 /* mobile: full-bleed, page scrolls naturally */
 @media (max-width:480px){
@@ -102,11 +97,10 @@ a{color:inherit}
   .card{--pl:16px;--pr:16px;width:100%;height:auto;min-height:100vh;min-height:100dvh;border-radius:0;overflow:visible}
   .card::after{display:none}
   .sc{height:auto;overflow:visible;padding:max(16px,env(safe-area-inset-top)) var(--pr) max(40px,env(safe-area-inset-bottom)) var(--pl)}
-  .row,.row.btn,.cur>div{grid-template-columns:96px 1fr;gap:10px}
-  .row.btn{grid-template-columns:96px 1fr 24px}
-  .detail{padding-left:106px;padding-right:8px}
+  .row,.cur>div{grid-template-columns:96px 1fr;gap:10px}
+    .detail{padding-left:106px;padding-right:8px}
   .strip-line{left:16px;right:16px}
-  .sc{--w:calc(100vw - 32px)}
+  .sc{--w:calc((100vw - 32px) * .74)}
   .logo{height:calc(var(--w) * .3956)}
   .logo img{width:calc(var(--w) * .943);height:calc(var(--w) * .405)}
   .sub{padding-top:calc(var(--w) * .038);height:calc(var(--w) * .171)}
@@ -114,7 +108,9 @@ a{color:inherit}
   .sub img{width:calc(var(--w) * .968);height:calc(var(--w) * .1044)}
   .strip{--tw:356px;--th:112.67px}
   .strip-track{left:16px}
-  .intro{font-size:min(16px,calc((100vw - 32px) / 25.2))}
+  .intro{font-size:17px;line-height:1.55}
+  .intro span{display:inline}
+  .strip{margin-top:-36px}
 }
 </style>
 </head>
@@ -141,18 +137,23 @@ a{color:inherit}
         <h2>Overview</h2>
       <div class="info">
         <div class="info-item">
-          <button class="row btn" type="button" id="who-btn" aria-expanded="true" aria-controls="who-detail">
+          <div class="row">
             <span class="k">모집 대상</span>
             <span>대학생 · 휴학생 · 취준생</span>
-            <span class="sign" aria-hidden="true" id="who-sign">–</span>
-          </button>
-          <ul class="detail" id="who-detail">
+          </div>
+          <ul class="detail">
             <li>*주 1회 오프라인 참석 가능한 지원자</li>
             <li>*피그마 기초를 다룰 수 있는 분</li>
           </ul>
         </div>
-        <div class="info-item"><div class="row"><span class="k">진행 기간</span><span>8주(OT 12/19~)</span></div></div>
-        <div class="info-item"><div class="row"><span class="k">진행 장소</span><span>카페(오프라인으로 진행)</span></div></div>
+        <div class="info-item">
+          <div class="row"><span class="k">진행 기간</span><span>8주</span></div>
+          <ul class="detail"><li>*12/19(토) 오리엔테이션</li></ul>
+        </div>
+        <div class="info-item">
+          <div class="row"><span class="k">진행 장소</span><span>카페</span></div>
+          <ul class="detail"><li>*노트북 지참</li></ul>
+        </div>
         <div class="info-item"><div class="row"><span class="k">선발 인원</span><span>2명 선발</span></div></div>
         <div class="info-item"><div class="row"><span class="k">Tools</span><span>Claude · Figma · GPT 등</span></div></div>
       </div>
@@ -183,18 +184,6 @@ a{color:inherit}
 </main>
 
 <script>
-(function () {
-  var btn = document.getElementById('who-btn');
-  var detail = document.getElementById('who-detail');
-  var sign = document.getElementById('who-sign');
-  btn.addEventListener('click', function () {
-    var open = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', String(!open));
-    detail.hidden = open;
-    sign.textContent = open ? '+' : '–';
-  });
-})();
-
 (function () {
   var btn = document.querySelector('.cta');
   var t = btn && btn.querySelector('.t');
