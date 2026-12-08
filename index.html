@@ -27,7 +27,7 @@ a{color:inherit}
 
 .card{--pl:12px;--pr:6px;position:relative;width:440px;height:min(814px,calc(100vh - 48px));height:min(814px,calc(100dvh - 48px));border-radius:20px;background:#8fc2c9;overflow:hidden}
 .card::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;box-shadow:inset 0 -6px 12px -6px rgba(0,30,40,.4)}
-.sc{height:100%;padding:12px var(--pr) 28px var(--pl);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+.sc{height:100%;padding:12px var(--pr) 14px var(--pl);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
 
 /* scrollbar hidden (scrolling still works) */
 .sc{scrollbar-width:none;-ms-overflow-style:none}
@@ -41,19 +41,19 @@ a{color:inherit}
 .sub img{display:block;width:306px;height:33px;max-width:none}
 
 /* pixel strip */
-.strip{--tw:400px;--th:126.6px;position:relative;margin:-12px calc(-1*var(--pr)) 0 calc(-1*var(--pl));height:calc(var(--th) + 1px);overflow:hidden}
+.strip{--tw:398px;--th:126px;position:relative;margin:49px calc(-1*var(--pr)) 0 calc(-1*var(--pl));height:var(--th);overflow:hidden}
 .strip-clip{position:absolute;left:0;right:0;top:0;height:var(--th);overflow:hidden}
 .strip-track{position:absolute;left:12px;top:0;display:flex;width:calc(var(--tw) * 2);height:var(--th);animation:ddflow 12s linear infinite;will-change:transform}
 .strip-track img{display:block;width:var(--tw);height:var(--th);max-width:none;flex-shrink:0}
-.strip-line{position:absolute;left:12px;right:12px;bottom:0;height:1px;background:#000}
 @keyframes ddflow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.strip-track{animation:none}}
 
-.intro{margin:0;padding-top:14px;font:500 16px/1.6 'Noto Sans KR',sans-serif;word-break:keep-all}
+.intro{margin:0;padding-top:23px;border-top:1px solid #000;font:500 16px/1.6 'Noto Sans KR',sans-serif;word-break:keep-all}
 .intro span{display:block}
 
 /* CTA */
 .cta-wrap{padding-top:24px}
+.cta-wrap+.sec{padding-top:24px}
 .cta{display:flex;align-items:center;justify-content:center;height:34px;border-radius:0;background:#000;color:#fff;font:400 28px/1 'Instrument Serif',Georgia,serif;text-decoration:none;transition:background .2s ease,color .2s ease,transform .2s ease}
 .cta .cta-row{display:inline-flex;align-items:center;gap:10px}
 .cta .t{display:inline-flex;align-items:center;white-space:pre}
@@ -63,7 +63,8 @@ a{color:inherit}
 .cta:focus-visible{outline:2px solid #000;outline-offset:3px}
 
 /* info rows */
-.info{margin-top:12px;border-bottom:1px solid rgba(0,0,0,.4)}
+.info{margin-top:12px}
+.info-item:last-child .row{padding-bottom:0;min-height:0}
 .info-item{border-top:1px solid rgba(0,0,0,.4)}
 .info-item:first-child{border-top-color:#000}
 .row{display:grid;grid-template-columns:132px 1fr;gap:12px;min-height:52px;padding:14px 0;font:400 15px/normal 'Noto Sans KR',sans-serif}
@@ -98,22 +99,25 @@ a{color:inherit}
   .stage{display:block;padding:0;min-height:0}
   .card{--pl:16px;--pr:16px;width:100%;height:auto;min-height:100vh;min-height:100dvh;border-radius:0;overflow:visible}
   .card::after{display:none}
-  .sc{height:auto;overflow:visible;padding:max(16px,env(safe-area-inset-top)) var(--pr) max(40px,env(safe-area-inset-bottom)) var(--pl)}
+  .sc{height:auto;overflow:visible;padding:max(16px,env(safe-area-inset-top)) var(--pr) max(14px,env(safe-area-inset-bottom)) var(--pl)}
   .row,.cur>div{grid-template-columns:96px 1fr;gap:10px}
     .detail{padding-left:106px;padding-right:8px}
-  .strip-line{left:16px;right:16px}
-  .sc{--w:calc((100vw - 32px) * .74)}
+    .sc{--w:calc((100vw - 32px) * .74)}
   .logo{height:calc(var(--w) * .3956)}
   .logo img{width:calc(var(--w) * .943);height:calc(var(--w) * .405)}
   .sub{padding-top:calc(var(--w) * .038);height:calc(var(--w) * .171)}
   .sub span{padding:0 calc(var(--w) * .0158)}
   .sub img{width:calc(var(--w) * .968);height:calc(var(--w) * .1044)}
-  .strip{--tw:356px;--th:112.67px}
+  .strip{--tw:354px;--th:112px}
   .strip-track{left:16px}
   .intro{font-size:17px;line-height:1.55}
   .intro span{display:inline}
-  .strip{margin-top:-12px}
+  .strip{margin-top:40px}
 }
+.info-item:last-child .row{padding-bottom:14px}
+.sec{padding-top:14px}
+.cta-wrap+.sec{padding-top:24px}
+.cur>div:last-child{padding-bottom:12px}
 </style>
 </head>
 <body>
@@ -126,7 +130,6 @@ a{color:inherit}
 
       <div class="strip" aria-hidden="true">
         <div class="strip-clip"><div class="strip-track"><img src="images/strip.png" alt=""><img src="images/strip.png" alt=""></div></div>
-        <div class="strip-line"></div>
       </div>
 
       <p class="intro"><span>현직 디자이너와 1:1 피드백으로 빠르게 8주 안에 완성하는</span> <span>나만의 UX/UI 디자인 포트폴리오, 디디랩에서 시작하세요.</span></p>
