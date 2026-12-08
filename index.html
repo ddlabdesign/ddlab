@@ -50,11 +50,12 @@ a{color:inherit}
 @keyframes ddflow{from{transform:translateX(0)}to{transform:translateX(-534px)}}
 @media (prefers-reduced-motion:reduce){.strip-track{animation:none}}
 
-.intro{margin:0;padding-top:14px;font:500 17px/1.55 'Noto Sans KR',sans-serif;word-break:keep-all}
+.intro{margin:0;padding-top:14px;font:500 15px/1.6 'Noto Sans KR',sans-serif;word-break:keep-all}
+.intro span{display:block}
 
 /* CTA */
 .cta-wrap{padding-top:24px}
-.cta{display:flex;align-items:center;justify-content:center;height:56px;border-radius:8px;background:#000;color:#fff;font:700 17px 'Noto Sans KR',sans-serif;text-decoration:none;transition:background .2s ease,color .2s ease,transform .2s ease}
+.cta{display:flex;align-items:center;justify-content:center;height:56px;border-radius:8px;background:#000;color:#fff;font:500 16px 'Noto Sans KR',sans-serif;text-decoration:none;transition:background .2s ease,color .2s ease,transform .2s ease}
 .cta:hover{background:#1f1f1f}
 .cta:active{background:#2b2b2b;transform:scale(.98)}
 .cta:focus-visible{outline:2px solid #000;outline-offset:3px}
@@ -97,6 +98,7 @@ a{color:inherit}
   .row.btn{grid-template-columns:96px 1fr 24px}
   .detail{padding-left:106px;padding-right:8px}
   .strip-line{left:16px;right:16px}
+  .intro{font-size:min(15px,calc((100vw - 32px) / 25.2))}
 }
 </style>
 </head>
@@ -113,7 +115,7 @@ a{color:inherit}
         <div class="strip-line"></div>
       </div>
 
-      <p class="intro">현직 디자이너와 1:1 피드백으로 빠르게 8주 안에 완성하는 나만의 UX/UI 디자인 포트폴리오, 디디랩에서 시작하세요.</p>
+      <p class="intro"><span>현직 디자이너와 1:1 피드백으로 빠르게 8주 안에 완성하는</span> <span>나만의 UX/UI 디자인 포트폴리오, 디디랩에서 시작하세요.</span></p>
 
       <div class="cta-wrap">
         <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdvtAgOWZGTCyvMtrSaorZjtyHR9zni65ykOD2MQOzrfaaT7A/viewform?usp=dialog" target="_blank" rel="noopener">2기 신청하기</a>
