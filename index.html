@@ -41,7 +41,7 @@ a{color:inherit}
 .sub img{display:block;width:306px;height:33px;max-width:none}
 
 /* pixel strip */
-.strip{--tw:400px;--th:126.6px;position:relative;margin:-40px calc(-1*var(--pr)) 0 calc(-1*var(--pl));height:calc(var(--th) + 1px);overflow:hidden}
+.strip{--tw:400px;--th:126.6px;position:relative;margin:-12px calc(-1*var(--pr)) 0 calc(-1*var(--pl));height:calc(var(--th) + 1px);overflow:hidden}
 .strip-clip{position:absolute;left:0;right:0;top:0;height:var(--th);overflow:hidden}
 .strip-track{position:absolute;left:12px;top:0;display:flex;width:calc(var(--tw) * 2);height:var(--th);animation:ddflow 12s linear infinite;will-change:transform}
 .strip-track img{display:block;width:var(--tw);height:var(--th);max-width:none;flex-shrink:0}
@@ -87,6 +87,8 @@ a{color:inherit}
 /* serif only for section titles; body text stays Noto Sans KR */
 .sec h2{font-family:'Instrument Serif',Georgia,serif;font-size:22px;font-weight:400}
 .info .row>:not(.k),.cur b{font-weight:500}
+.row.has-detail{padding-bottom:4px;min-height:0}
+.row.has-detail+.detail{padding-top:0;padding-bottom:14px}
 
 /* mobile: full-bleed, page scrolls naturally */
 @media (max-width:480px){
@@ -110,7 +112,7 @@ a{color:inherit}
   .strip-track{left:16px}
   .intro{font-size:17px;line-height:1.55}
   .intro span{display:inline}
-  .strip{margin-top:-36px}
+  .strip{margin-top:-12px}
 }
 </style>
 </head>
@@ -137,7 +139,7 @@ a{color:inherit}
         <h2>Overview</h2>
       <div class="info">
         <div class="info-item">
-          <div class="row">
+          <div class="row has-detail">
             <span class="k">모집 대상</span>
             <span>대학생 · 휴학생 · 취준생</span>
           </div>
@@ -147,11 +149,11 @@ a{color:inherit}
           </ul>
         </div>
         <div class="info-item">
-          <div class="row"><span class="k">진행 기간</span><span>8주</span></div>
+          <div class="row has-detail"><span class="k">진행 기간</span><span>8주</span></div>
           <ul class="detail"><li>*12/19(토) 오리엔테이션</li></ul>
         </div>
         <div class="info-item">
-          <div class="row"><span class="k">진행 장소</span><span>카페</span></div>
+          <div class="row has-detail"><span class="k">진행 장소</span><span>카페</span></div>
           <ul class="detail"><li>*노트북 지참</li></ul>
         </div>
         <div class="info-item"><div class="row"><span class="k">선발 인원</span><span>2명 선발</span></div></div>
@@ -175,7 +177,7 @@ a{color:inherit}
         <div class="info contact" aria-label="Contact">
           <div class="info-item"><div class="row"><span class="k">인스타그램</span><a href="https://www.instagram.com/ddlabdesign/" target="_blank" rel="noopener">@ddlabdesign ↗</a></div></div>
           <div class="info-item"><div class="row"><span class="k">오픈채팅</span><a href="https://open.kakao.com/o/sUIO4LZi" target="_blank" rel="noopener">디디랩 포트폴리오 클래스 ↗</a></div></div>
-          <div class="info-item"><div class="row"><span class="k">이메일</span><a href="mailto:ddlabdesign@gmail.com">ddlabdesign@gmail.com</a></div></div>
+          <div class="info-item"><div class="row"><span class="k">이메일</span><span>ddlabdesign@gmail.com</span></div></div>
         </div>
       </section>
 
