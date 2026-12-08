@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500&family=Instrument+Serif&display=swap">
 <style>
 @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('InstrumentSerif-Regular.woff2') format('woff2')}
 *{box-sizing:border-box}
@@ -54,7 +54,7 @@ a{color:inherit}
 
 /* CTA */
 .cta-wrap{padding-top:24px}
-.cta{display:flex;align-items:center;justify-content:center;height:52px;border-radius:0;background:#000;color:#fff;font:400 28px/1 'Instrument Serif',Georgia,serif;text-decoration:none;transition:background .2s ease,color .2s ease,transform .2s ease}
+.cta{display:flex;align-items:center;justify-content:center;height:34px;border-radius:0;background:#000;color:#fff;font:400 28px/1 'Instrument Serif',Georgia,serif;text-decoration:none;transition:background .2s ease,color .2s ease,transform .2s ease}
 .cta .cta-row{display:inline-flex;align-items:center;gap:10px}
 .cta .t{display:inline-flex;align-items:center;white-space:pre}
 .cta .ar{display:block;width:18px;height:18px;flex:none}
@@ -89,13 +89,9 @@ a{color:inherit}
 .contact a:hover{text-decoration:underline;text-underline-offset:3px}
 .contact a:focus-visible{outline:2px solid #000;outline-offset:2px;border-radius:2px}
 
-/* serif for Overview / Curriculum / Contact (Hangul falls back to Noto Sans KR) */
-.sec h2,.info .row,.info .row *,.detail,.cur,.cur *{font-family:'Instrument Serif','Noto Sans KR',Georgia,serif}
-.sec h2{font-size:22px;font-weight:400}
-.info .row,.cur,.detail{font-size:16px}
-.detail,.cur p,.info .row{word-break:keep-all}
+/* serif only for section titles; body text stays Noto Sans KR */
+.sec h2{font-family:'Instrument Serif',Georgia,serif;font-size:22px;font-weight:400}
 .info .row>:not(.k):not(.sign),.cur b{font-weight:500}
-.info .row .sign{font-family:'Space Grotesk',sans-serif}
 
 /* mobile: full-bleed, page scrolls naturally */
 @media (max-width:480px){
