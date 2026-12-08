@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500&display=swap">
 <style>
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('InstrumentSerif-Regular.woff2') format('woff2')}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#000;font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#000;-webkit-font-smoothing:antialiased}
@@ -28,13 +29,9 @@ a{color:inherit}
 .card::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;box-shadow:inset 0 -6px 12px -6px rgba(0,30,40,.4)}
 .sc{height:100%;padding:12px var(--pr) 28px var(--pl);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
 
-/* scrollbar (desktop) */
-.sc::-webkit-scrollbar{width:6px}
-.sc::-webkit-scrollbar-track{background:transparent;margin:20px 0 32px}
-.sc::-webkit-scrollbar-thumb{background-color:transparent;border-radius:999px;transition:background-color .25s}
-.sc:hover::-webkit-scrollbar-thumb{background-color:rgba(0,0,0,.3)}
-.sc::-webkit-scrollbar-thumb:hover{background-color:rgba(0,0,0,.6)}
-@supports not selector(::-webkit-scrollbar){.sc{scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.35) transparent}}
+/* scrollbar hidden (scrolling still works) */
+.sc{scrollbar-width:none;-ms-overflow-style:none}
+.sc::-webkit-scrollbar{display:none;width:0;height:0}
 
 /* logo / subtitle */
 .logo{margin:0;height:125px}
@@ -44,12 +41,12 @@ a{color:inherit}
 .sub img{display:block;width:306px;height:33px;max-width:none}
 
 /* pixel strip */
-.strip{position:relative;margin:0 calc(-1*var(--pr)) 0 calc(-1*var(--pl));height:170px;overflow:hidden}
-.strip-clip{position:absolute;left:0;right:0;top:0;height:169px;overflow:hidden}
-.strip-track{position:absolute;left:12px;top:0;display:flex;width:1068px;height:169px;animation:ddflow 12s linear infinite;will-change:transform}
-.strip-track img{display:block;width:534px;height:169px;max-width:none;flex-shrink:0}
+.strip{--tw:534px;--th:169px;position:relative;margin:0 calc(-1*var(--pr)) 0 calc(-1*var(--pl));height:calc(var(--th) + 1px);overflow:hidden}
+.strip-clip{position:absolute;left:0;right:0;top:0;height:var(--th);overflow:hidden}
+.strip-track{position:absolute;left:12px;top:0;display:flex;width:calc(var(--tw) * 2);height:var(--th);animation:ddflow 12s linear infinite;will-change:transform}
+.strip-track img{display:block;width:var(--tw);height:var(--th);max-width:none;flex-shrink:0}
 .strip-line{position:absolute;left:12px;right:12px;bottom:0;height:1px;background:#000}
-@keyframes ddflow{from{transform:translateX(0)}to{transform:translateX(-534px)}}
+@keyframes ddflow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.strip-track{animation:none}}
 
 .intro{margin:0;padding-top:14px;font:500 16px/1.6 'Noto Sans KR',sans-serif;word-break:keep-all}
@@ -57,16 +54,21 @@ a{color:inherit}
 
 /* CTA */
 .cta-wrap{padding-top:24px}
-.cta{display:flex;align-items:center;justify-content:center;height:56px;border-radius:8px;background:#000;color:#fff;font:500 16px 'Noto Sans KR',sans-serif;text-decoration:none;transition:background .2s ease,color .2s ease,transform .2s ease}
-.cta:hover{background:#1f1f1f}
-.cta:active{background:#2b2b2b;transform:scale(.98)}
+.cta{display:flex;align-items:center;justify-content:center;height:52px;border-radius:0;background:#000;color:#fff;font:400 28px/1 'Instrument Serif',Georgia,serif;text-decoration:none;transition:background .2s ease,color .2s ease,transform .2s ease}
+.cta .cta-row{display:inline-flex;align-items:center;gap:10px}
+.cta .t{display:inline-flex;align-items:center;white-space:pre}
+.cta .ar{display:block;width:18px;height:18px;flex:none}
+@media (hover:hover){.cta:hover{background:#ff402f;color:#000}}
+.cta:active{background:#e63a29;color:#000;transform:scale(.98)}
 .cta:focus-visible{outline:2px solid #000;outline-offset:3px}
 
 /* info rows */
-.info{margin-top:40px;border-bottom:1px solid rgba(0,0,0,.4)}
+.info{margin-top:12px;border-bottom:1px solid rgba(0,0,0,.4)}
 .info-item{border-top:1px solid rgba(0,0,0,.4)}
+.info-item:first-child{border-top-color:#000}
 .row{display:grid;grid-template-columns:132px 1fr;gap:12px;min-height:52px;padding:14px 0;font:400 15px/normal 'Noto Sans KR',sans-serif}
 .row .k{color:#1d4b53}
+.info .row>:not(.k):not(.sign){font-weight:500}
 .row.btn{grid-template-columns:132px 1fr 24px;width:100%;border:0;background:transparent;text-align:left;color:#000;cursor:pointer;transition:background .25s}
 .row.btn:hover{background:rgba(0,0,0,.07)}
 .row.btn:focus-visible{outline:2px solid #000;outline-offset:-2px}
@@ -79,27 +81,43 @@ a{color:inherit}
 .sec h2{margin:0;padding-top:12px;border-top:1px solid #000;font:700 15px/normal 'Noto Sans KR',sans-serif}
 .cur{display:flex;flex-direction:column;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid #000;font:400 15px/1.5 'Noto Sans KR',sans-serif}
 .cur>div{display:grid;grid-template-columns:132px 1fr;gap:12px}
-.cur .w{font-weight:700}
+.cur .w{color:#1d4b53}
 .cur p{margin:0}
-.cur b{display:block}
-.contact{display:grid;grid-template-columns:132px 1fr;gap:12px;margin-top:36px;padding-top:12px;border-top:1px solid #000;font:400 15px/1.5 'Noto Sans KR',sans-serif}
-.contact .k{color:#1d4b53}
-.contact div{display:flex;flex-direction:column;gap:4px}
-.contact a{text-decoration:none;width:fit-content}
+.cur b{display:block;font-weight:500}
+.contact{margin-top:12px}
+.contact a{color:#000;text-decoration:none;width:fit-content}
 .contact a:hover{text-decoration:underline;text-underline-offset:3px}
 .contact a:focus-visible{outline:2px solid #000;outline-offset:2px;border-radius:2px}
+
+/* serif for Overview / Curriculum / Contact (Hangul falls back to Noto Sans KR) */
+.sec h2,.info .row,.info .row *,.detail,.cur,.cur *{font-family:'Instrument Serif','Noto Sans KR',Georgia,serif}
+.sec h2{font-size:22px;font-weight:400}
+.info .row,.cur,.detail{font-size:16px}
+.detail,.cur p,.info .row{word-break:keep-all}
+.info .row>:not(.k):not(.sign),.cur b{font-weight:500}
+.info .row .sign{font-family:'Space Grotesk',sans-serif}
 
 /* mobile: full-bleed, page scrolls naturally */
 @media (max-width:480px){
   body{background:#8fc2c9}
+  html{scrollbar-width:none;-ms-overflow-style:none}
+  html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
   .stage{display:block;padding:0;min-height:0}
   .card{--pl:16px;--pr:16px;width:100%;height:auto;min-height:100vh;min-height:100dvh;border-radius:0;overflow:visible}
   .card::after{display:none}
   .sc{height:auto;overflow:visible;padding:max(16px,env(safe-area-inset-top)) var(--pr) max(40px,env(safe-area-inset-bottom)) var(--pl)}
-  .row,.row.btn,.cur>div,.contact{grid-template-columns:96px 1fr;gap:10px}
+  .row,.row.btn,.cur>div{grid-template-columns:96px 1fr;gap:10px}
   .row.btn{grid-template-columns:96px 1fr 24px}
   .detail{padding-left:106px;padding-right:8px}
   .strip-line{left:16px;right:16px}
+  .sc{--w:calc(100vw - 32px)}
+  .logo{height:calc(var(--w) * .3956)}
+  .logo img{width:calc(var(--w) * .943);height:calc(var(--w) * .405)}
+  .sub{padding-top:calc(var(--w) * .038);height:calc(var(--w) * .171)}
+  .sub span{padding:0 calc(var(--w) * .0158)}
+  .sub img{width:calc(var(--w) * .968);height:calc(var(--w) * .1044)}
+  .strip{--tw:356px;--th:112.67px}
+  .strip-track{left:16px}
   .intro{font-size:min(16px,calc((100vw - 32px) / 25.2))}
 }
 </style>
@@ -120,9 +138,11 @@ a{color:inherit}
       <p class="intro"><span>현직 디자이너와 1:1 피드백으로 빠르게 8주 안에 완성하는</span> <span>나만의 UX/UI 디자인 포트폴리오, 디디랩에서 시작하세요.</span></p>
 
       <div class="cta-wrap">
-        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdvtAgOWZGTCyvMtrSaorZjtyHR9zni65ykOD2MQOzrfaaT7A/viewform?usp=dialog" target="_blank" rel="noopener">2기 신청하기</a>
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdvtAgOWZGTCyvMtrSaorZjtyHR9zni65ykOD2MQOzrfaaT7A/viewform?usp=dialog" target="_blank" rel="noopener" aria-label="Register Now"><span class="cta-row"><span class="t" aria-hidden="true">Register Now</span><svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></span></a>
       </div>
 
+      <section class="sec">
+        <h2>Overview</h2>
       <div class="info">
         <div class="info-item">
           <button class="row btn" type="button" id="who-btn" aria-expanded="true" aria-controls="who-detail">
@@ -140,6 +160,7 @@ a{color:inherit}
         <div class="info-item"><div class="row"><span class="k">선발 인원</span><span>2명 선발</span></div></div>
         <div class="info-item"><div class="row"><span class="k">Tools</span><span>Claude · Figma · GPT 등</span></div></div>
       </div>
+      </section>
 
       <section class="sec">
         <h2>Curriculum</h2>
@@ -152,12 +173,12 @@ a{color:inherit}
         </div>
       </section>
 
-      <section class="contact" aria-label="Contact">
-        <span class="k">Contact</span>
-        <div>
-          <a href="https://www.instagram.com/ddlabdesign/" target="_blank" rel="noopener">인스타그램 · @ddlabdesign ↗</a>
-          <a href="https://open.kakao.com/o/sUIO4LZi" target="_blank" rel="noopener">오픈채팅 · 디디랩 포트폴리오 클래스 ↗</a>
-          <a href="mailto:ddlabdesign@gmail.com">이메일 · ddlabdesign@gmail.com</a>
+      <section class="sec">
+        <h2>Contact</h2>
+        <div class="info contact" aria-label="Contact">
+          <div class="info-item"><div class="row"><span class="k">인스타그램</span><a href="https://www.instagram.com/ddlabdesign/" target="_blank" rel="noopener">@ddlabdesign ↗</a></div></div>
+          <div class="info-item"><div class="row"><span class="k">오픈채팅</span><a href="https://open.kakao.com/o/sUIO4LZi" target="_blank" rel="noopener">디디랩 포트폴리오 클래스 ↗</a></div></div>
+          <div class="info-item"><div class="row"><span class="k">이메일</span><a href="mailto:ddlabdesign@gmail.com">ddlabdesign@gmail.com</a></div></div>
         </div>
       </section>
 
@@ -176,6 +197,80 @@ a{color:inherit}
     detail.hidden = open;
     sign.textContent = open ? '+' : '–';
   });
+})();
+
+(function () {
+  var btn = document.querySelector('.cta');
+  var t = btn && btn.querySelector('.t');
+  var ar = btn && btn.querySelector('.ar');
+  if (!t || !ar || !window.matchMedia('(hover: hover)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var POOL = 'abcdefghijklmnoprstuvwxyzABCDEFGHJKLMNOPRSTUVWXYZ!<>-_/[]{}=+*^?#@%&$';
+  var BG_OLD = '#000', BG_NEW = '#ff402f', FG_OLD = '#fff', FG_NEW = '#000';
+  var DURATION = 320;               // 색이 왼쪽→오른쪽으로 다 채워지는 시간(ms)
+  var finalText = t.textContent;
+  var chars = finalText.split('');
+  var raf = 0, cells = null, centers = null, arC = 0;
+
+  function rand() { return POOL.charAt(Math.floor(Math.random() * POOL.length)); }
+
+  function build() {
+    t.textContent = '';
+    cells = chars.map(function (ch) {
+      var c = document.createElement('span');
+      c.textContent = ch;
+      c.style.display = 'inline-block';
+      c.style.textAlign = 'center';
+      t.appendChild(c);
+      return c;
+    });
+    var b = btn.getBoundingClientRect();
+    centers = cells.map(function (c) {
+      var r = c.getBoundingClientRect();
+      c.style.width = r.width + 'px';
+      return r.left - b.left + r.width / 2;
+    });
+    var ra = ar.getBoundingClientRect();
+    arC = ra.left - b.left + ra.width / 2;
+  }
+
+  function stop() {
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    t.textContent = finalText;
+    btn.style.backgroundImage = '';
+    ar.style.color = '';
+  }
+
+  function run() {
+    stop();
+    build();
+    var W = btn.getBoundingClientRect().width;
+    var start = performance.now(), lastScr = 0, state = [];
+    function frame(now) {
+      var p = Math.min(1, (now - start) / DURATION);
+      var bx = p * W;
+      btn.style.backgroundImage = 'linear-gradient(90deg,' + BG_NEW + ' ' + bx + 'px,' + BG_OLD + ' ' + bx + 'px)';
+      ar.style.color = arC <= bx ? FG_NEW : FG_OLD;
+      var scr = now - lastScr > 30;
+      if (scr) lastScr = now;
+      for (var i = 0; i < chars.length; i++) {
+        var done = chars[i] === ' ' || centers[i] <= bx;
+        if (done) {
+          if (state[i] !== 1) { cells[i].textContent = chars[i]; cells[i].style.color = FG_NEW; state[i] = 1; }
+        } else if (scr || state[i] !== 0) {
+          cells[i].textContent = rand(); cells[i].style.color = FG_OLD; state[i] = 0;
+        }
+      }
+      if (p >= 1) { raf = 0; stop(); return; }
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  btn.addEventListener('mouseenter', run);
+  btn.addEventListener('focus', run);
+  btn.addEventListener('mouseleave', stop);
+  btn.addEventListener('blur', stop);
 })();
 </script>
 </body>
