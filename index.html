@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DD.LAB 디디랩 · UX/UI 디자인 포트폴리오 클래스 2기 모집</title>
+<meta name="description" content="현직 디자이너와 1:1 피드백으로 빠르게 8주 안에 완성하는 나만의 UX/UI 디자인 포트폴리오, 디디랩 2기를 모집합니다. 2명 선발 · OT 12/19.">
+<meta name="theme-color" content="#8fc2c9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DD.LAB 디디랩 · UX/UI 디자인 포트폴리오 클래스 2기 모집">
+<meta property="og:description" content="현직 디자이너와 1:1 피드백으로 8주 안에 완성하는 UX/UI 포트폴리오. 2명 선발 · OT 12/19.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238fc2c9'/%3E%3Ccircle cx='24' cy='8' r='3.2' fill='%23ff402f'/%3E%3Ctext x='4' y='24' font-family='Arial,sans-serif' font-weight='700' font-size='17' fill='%23000'%3Edd%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500&display=swap">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#000;font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#000;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+.stage{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}
+
+.card{--pl:12px;--pr:6px;position:relative;width:440px;height:min(814px,calc(100vh - 48px));height:min(814px,calc(100dvh - 48px));border-radius:20px;background:#8fc2c9;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;box-shadow:inset 0 -6px 12px -6px rgba(0,30,40,.4)}
+.sc{height:100%;padding:12px var(--pr) 28px var(--pl);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+
+/* scrollbar (desktop) */
+.sc::-webkit-scrollbar{width:6px}
+.sc::-webkit-scrollbar-track{background:transparent;margin:20px 0 32px}
+.sc::-webkit-scrollbar-thumb{background-color:transparent;border-radius:999px;transition:background-color .25s}
+.sc:hover::-webkit-scrollbar-thumb{background-color:rgba(0,0,0,.3)}
+.sc::-webkit-scrollbar-thumb:hover{background-color:rgba(0,0,0,.6)}
+@supports not selector(::-webkit-scrollbar){.sc{scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.35) transparent}}
+
+/* logo / subtitle */
+.logo{margin:0;height:125px}
+.logo img{display:block;width:298px;height:128px;max-width:none}
+.sub{margin:0;padding-top:12px;height:54px}
+.sub span{display:inline-block;background:#ff402f;padding:0 5px;line-height:0}
+.sub img{display:block;width:306px;height:33px;max-width:none}
+
+/* pixel strip */
+.strip{position:relative;margin:0 calc(-1*var(--pr)) 0 calc(-1*var(--pl));height:170px;overflow:hidden}
+.strip-clip{position:absolute;left:0;right:0;top:0;height:169px;overflow:hidden}
+.strip-track{position:absolute;left:12px;top:0;display:flex;width:1068px;height:169px;animation:ddflow 12s linear infinite;will-change:transform}
+.strip-track img{display:block;width:534px;height:169px;max-width:none;flex-shrink:0}
+.strip-line{position:absolute;left:12px;right:12px;bottom:0;height:1px;background:#000}
+@keyframes ddflow{from{transform:translateX(0)}to{transform:translateX(-534px)}}
+@media (prefers-reduced-motion:reduce){.strip-track{animation:none}}
+
+.intro{margin:0;padding-top:14px;font:500 17px/1.55 'Noto Sans KR',sans-serif;word-break:keep-all}
+
+/* CTA */
+.cta-wrap{padding-top:24px}
+.cta{display:flex;align-items:center;justify-content:center;height:56px;border-radius:8px;background:#000;color:#fff;font:700 17px 'Noto Sans KR',sans-serif;text-decoration:none;transition:background .2s ease,color .2s ease,transform .2s ease}
+.cta:hover{background:#1f1f1f}
+.cta:active{background:#2b2b2b;transform:scale(.98)}
+.cta:focus-visible{outline:2px solid #000;outline-offset:3px}
+
+/* info rows */
+.info{margin-top:40px;border-bottom:1px solid rgba(0,0,0,.4)}
+.info-item{border-top:1px solid rgba(0,0,0,.4)}
+.row{display:grid;grid-template-columns:132px 1fr;gap:12px;min-height:52px;padding:14px 0;font:400 15px/normal 'Noto Sans KR',sans-serif}
+.row .k{color:#1d4b53}
+.row.btn{grid-template-columns:132px 1fr 24px;width:100%;border:0;background:transparent;text-align:left;color:#000;cursor:pointer;transition:background .25s}
+.row.btn:hover{background:rgba(0,0,0,.07)}
+.row.btn:focus-visible{outline:2px solid #000;outline-offset:-2px}
+.sign{font:500 20px/1 'Space Grotesk',sans-serif;text-align:right}
+.detail{list-style:none;margin:0;padding:0 36px 16px 144px;font:400 15px/1.6 'Noto Sans KR',sans-serif}
+.detail[hidden]{display:none}
+
+/* curriculum / contact */
+.sec{padding-top:36px}
+.sec h2{margin:0;padding-top:12px;border-top:1px solid #000;font:700 15px/normal 'Noto Sans KR',sans-serif}
+.cur{display:flex;flex-direction:column;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid #000;font:400 15px/1.5 'Noto Sans KR',sans-serif}
+.cur>div{display:grid;grid-template-columns:132px 1fr;gap:12px}
+.cur .w{font-weight:700}
+.cur p{margin:0}
+.cur b{display:block}
+.contact{display:grid;grid-template-columns:132px 1fr;gap:12px;margin-top:36px;padding-top:12px;border-top:1px solid #000;font:400 15px/1.5 'Noto Sans KR',sans-serif}
+.contact .k{color:#1d4b53}
+.contact div{display:flex;flex-direction:column;gap:4px}
+.contact a{text-decoration:none;width:fit-content}
+.contact a:hover{text-decoration:underline;text-underline-offset:3px}
+.contact a:focus-visible{outline:2px solid #000;outline-offset:2px;border-radius:2px}
+
+/* mobile: full-bleed, page scrolls naturally */
+@media (max-width:480px){
+  body{background:#8fc2c9}
+  .stage{display:block;padding:0;min-height:0}
+  .card{--pl:16px;--pr:16px;width:100%;height:auto;min-height:100vh;min-height:100dvh;border-radius:0;overflow:visible}
+  .card::after{display:none}
+  .sc{height:auto;overflow:visible;padding:max(16px,env(safe-area-inset-top)) var(--pr) max(40px,env(safe-area-inset-bottom)) var(--pl)}
+  .row,.row.btn,.cur>div,.contact{grid-template-columns:96px 1fr;gap:10px}
+  .row.btn{grid-template-columns:96px 1fr 24px}
+  .detail{padding-left:106px;padding-right:8px}
+  .strip-line{left:16px;right:16px}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="card">
+    <div class="sc">
+
+      <h1 class="logo" aria-label="dd.lab"><img src="images/logo.svg" alt="dd.lab" width="298" height="128"></h1>
+      <p class="sub"><span><img src="images/subtitle.svg" alt="UX/UI Design Portfolio Class" width="306" height="33"></span></p>
+
+      <div class="strip" aria-hidden="true">
+        <div class="strip-clip"><div class="strip-track"><img src="images/strip.png" alt=""><img src="images/strip.png" alt=""></div></div>
+        <div class="strip-line"></div>
+      </div>
+
+      <p class="intro">현직 디자이너와 1:1 피드백으로 빠르게 8주 안에 완성하는 나만의 UX/UI 디자인 포트폴리오, 디디랩에서 시작하세요.</p>
+
+      <div class="cta-wrap">
+        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdvtAgOWZGTCyvMtrSaorZjtyHR9zni65ykOD2MQOzrfaaT7A/viewform?usp=dialog" target="_blank" rel="noopener">2기 신청하기</a>
+      </div>
+
+      <div class="info">
+        <div class="info-item">
+          <button class="row btn" type="button" id="who-btn" aria-expanded="true" aria-controls="who-detail">
+            <span class="k">모집 대상</span>
+            <span>대학생 · 휴학생 · 취준생</span>
+            <span class="sign" aria-hidden="true" id="who-sign">–</span>
+          </button>
+          <ul class="detail" id="who-detail">
+            <li>*주 1회 오프라인 참석 가능한 지원자</li>
+            <li>*피그마 기초를 다룰 수 있는 분</li>
+          </ul>
+        </div>
+        <div class="info-item"><div class="row"><span class="k">진행 기간</span><span>8주(OT 12/19~)</span></div></div>
+        <div class="info-item"><div class="row"><span class="k">진행 장소</span><span>카페(오프라인으로 진행)</span></div></div>
+        <div class="info-item"><div class="row"><span class="k">선발 인원</span><span>2명 선발</span></div></div>
+        <div class="info-item"><div class="row"><span class="k">Tools</span><span>Claude · Figma · GPT 등</span></div></div>
+      </div>
+
+      <section class="sec">
+        <h2>Curriculum</h2>
+        <div class="cur">
+          <div><span class="w">1주</span><p><b>AI 기획 · 와이어프레임</b>Claude와 문제 정의부터 화면 구조까지</p></div>
+          <div><span class="w">2~3주</span><p><b>컴포넌트 세팅 · 메인 UI</b>Figma로 시각 디자인 · 컴포넌트 정리</p></div>
+          <div><span class="w">4~5주</span><p><b>인터렉티브 웹 · 앱 구현</b>AI를 활용해서 인터렉티브한 UI 구현</p></div>
+          <div><span class="w">6~7주</span><p><b>케이스 스터디 완성 및 QA</b>케이스 스터디 정리 · 피드백</p></div>
+          <div><span class="w">8주</span><p><b>이력서 1:1 피드백</b>현직자의 노하우를 담은 피드백</p></div>
+        </div>
+      </section>
+
+      <section class="contact" aria-label="Contact">
+        <span class="k">Contact</span>
+        <div>
+          <a href="https://www.instagram.com/ddlabdesign/" target="_blank" rel="noopener">인스타그램 · @ddlabdesign ↗</a>
+          <a href="https://open.kakao.com/o/sUIO4LZi" target="_blank" rel="noopener">오픈채팅 · 디디랩 포트폴리오 클래스 ↗</a>
+          <a href="mailto:ddlabdesign@gmail.com">이메일 · ddlabdesign@gmail.com</a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  var btn = document.getElementById('who-btn');
+  var detail = document.getElementById('who-detail');
+  var sign = document.getElementById('who-sign');
+  btn.addEventListener('click', function () {
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    detail.hidden = open;
+    sign.textContent = open ? '+' : '–';
+  });
+})();
+</script>
+</body>
+</html>
